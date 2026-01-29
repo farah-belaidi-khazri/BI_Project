@@ -1,0 +1,391 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="1/1/2026 10:11:42 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="LAPTOP-E1DL2648"
+  DTS:CreatorName="LAPTOP-E1DL2648\Farah"
+  DTS:DTSID="{10B330E1-3682-4F4C-9A75-2A0D6325EF92}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5035.3"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="8"
+  DTS:VersionGUID="{9BAC6AAD-5DF2-477E-9FC6-56481CFAE94F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[LAPTOP-E1DL2648.RetailOLTP]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E9D0A06A-71EC-4954-9607-28D7E98F87D5}"
+      DTS:ObjectName="LAPTOP-E1DL2648.RetailOLTP">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=LAPTOP-E1DL2648;Initial Catalog=RetailOLTP;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{E9D0A06A-71EC-4954-9607-28D7E98F87D5}LAPTOP-E1DL2648.RetailOLTP;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Check Connections"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Vérifier la connexion à la base de données RetailOLTP"
+      DTS:DTSID="{A72CE6EA-6D0B-46CF-8666-647CE033D791}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Check Connections"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E9D0A06A-71EC-4954-9607-28D7E98F87D5}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="-- Vérifier la connexion et les objets nécessaires&#xA;USE RetailOLTP;&#xA;&#xA;-- Vérifier que les tables principales existent&#xA;IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'EntreprisesSource')&#xA;    RAISERROR('Table EntreprisesSource manquante!', 16, 1);&#xA;&#xA;IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'Customers')&#xA;    RAISERROR('Table Customers manquante!', 16, 1);&#xA;&#xA;IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'Products')&#xA;    RAISERROR('Table Products manquante!', 16, 1);&#xA;&#xA;IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'Orders')&#xA;    RAISERROR('Table Orders manquante!', 16, 1);&#xA;&#xA;IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'OrderDetails')&#xA;    RAISERROR('Table OrderDetails manquante!', 16, 1);&#xA;&#xA;PRINT '✓ Toutes les tables sont présentes';&#xA;SELECT 'Database Ready' AS Status;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute 01_Import_Entreprises"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tâche d'exécution de package"
+      DTS:DTSID="{8E6B442A-8094-4477-9F62-453443E20667}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute 01_Import_Entreprises"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>01_Import_Entreprises_DataGovTN.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute 02_Generate_Customers"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tâche d'exécution de package"
+      DTS:DTSID="{87AA0F79-811B-4C16-AA4D-A867D4DD658D}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute 02_Generate_Customers"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>02_Generate_Customers.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute 03_Generate_Products"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tâche d'exécution de package"
+      DTS:DTSID="{783CBAE8-0BC1-4891-A276-18DD68A4685E}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute 03_Generate_Products"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>03_Generate_Products.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Execute 04_Generate_Orders"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tâche d'exécution de package"
+      DTS:DTSID="{B3A1DAD4-F739-490E-80F9-8EF92A1A8133}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute 04_Generate_Orders"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>04_Generate_Orders.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Verify Data"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{419DFE74-7FF8-477C-8DEF-C39C6DCCBFF2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Verify Data"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E9D0A06A-71EC-4954-9607-28D7E98F87D5}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="SELECT 'EntreprisesSource' AS [Table], COUNT(*) AS [Count] FROM dbo.EntreprisesSource&#xA;UNION ALL SELECT 'Customers', COUNT(*) FROM dbo.Customers&#xA;UNION ALL SELECT 'Products', COUNT(*) FROM dbo.Products&#xA;UNION ALL SELECT 'Orders', COUNT(*) FROM dbo.Orders&#xA;UNION ALL SELECT 'OrderDetails', COUNT(*) FROM dbo.OrderDetails;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{E8B11906-DF57-4A23-8511-FE04721B055E}"
+      DTS:From="Package\Check Connections"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Execute 01_Import_Entreprises" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{D00053F7-52AB-4BD9-B303-7671471030EE}"
+      DTS:From="Package\Execute 01_Import_Entreprises"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Execute 02_Generate_Customers" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{8456A352-9A92-4C97-81DD-B760995E445E}"
+      DTS:From="Package\Execute 02_Generate_Customers"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Execute 03_Generate_Products" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{92FC73AB-803D-489B-B921-86D49F5BD8D3}"
+      DTS:From="Package\Execute 03_Generate_Products"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Execute 04_Generate_Orders" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{BEB8B132-C0BC-4F6C-9073-DB3EE8F3D68A}"
+      DTS:From="Package\Execute 04_Generate_Orders"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Verify Data" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="226.4,41.6"
+          Id="Package\Execute 01_Import_Entreprises"
+          TopLeft="37.8571429377308,83.3529411034086" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Check Connections"
+          TopLeft="21.4285714741872,15.2941176336529" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="105.028571474187,56.8941176336529">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46.0285714635436,26.4588234697556"
+              Start="0,0"
+              End="46.0285714635436,18.9588234697556">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.22941173487781" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.22941173487781"
+                    Point2="0,13.2294117348778"
+                    Point3="4,13.2294117348778" />
+                  <mssgle:LineSegment
+                    End="42.0285714635436,13.2294117348778" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42.0285714635436,13.2294117348778"
+                    Point2="46.0285714635436,13.2294117348778"
+                    Point3="46.0285714635436,17.2294117348778" />
+                  <mssgle:LineSegment
+                    End="46.0285714635436,18.9588234697556" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="234.4,41.6"
+          Id="Package\Execute 02_Generate_Customers"
+          TopLeft="90.7142859073926,150.647058691481" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="151.057142937731,124.952941103409">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="56.8571429696618,25.6941175880727"
+              Start="0,0"
+              End="56.8571429696618,18.1941175880727">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.84705879403637" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.84705879403637"
+                    Point2="0,12.8470587940364"
+                    Point3="4,12.8470587940364" />
+                  <mssgle:LineSegment
+                    End="52.8571429696618,12.8470587940364" />
+                  <mssgle:CubicBezierSegment
+                    Point1="52.8571429696618,12.8470587940364"
+                    Point2="56.8571429696618,12.8470587940364"
+                    Point3="56.8571429696618,16.8470587940364" />
+                  <mssgle:LineSegment
+                    End="56.8571429696618,18.1941175880727" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="225.6,41.6"
+          Id="Package\Execute 03_Generate_Products"
+          TopLeft="201.42857185736,242.411764493399" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="207.914285907393,192.247058691481">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="106.314285949967,50.1647058019177"
+              Start="0,0"
+              End="106.314285949967,42.6647058019177">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.0823529009589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.0823529009589"
+                    Point2="0,25.0823529009589"
+                    Point3="4,25.0823529009589" />
+                  <mssgle:LineSegment
+                    End="102.314285949967,25.0823529009589" />
+                  <mssgle:CubicBezierSegment
+                    Point1="102.314285949967,25.0823529009589"
+                    Point2="106.314285949967,25.0823529009589"
+                    Point3="106.314285949967,29.0823529009589" />
+                  <mssgle:LineSegment
+                    End="106.314285949967,42.6647058019177" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="220,41.6"
+          Id="Package\Execute 04_Generate_Orders"
+          TopLeft="307.142857796684,321.176470306712" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="314.22857185736,284.011764493399">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="102.914285939324,37.1647058133126"
+              Start="0,0"
+              End="102.914285939324,29.6647058133126">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.5823529066563" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.5823529066563"
+                    Point2="0,18.5823529066563"
+                    Point3="4,18.5823529066563" />
+                  <mssgle:LineSegment
+                    End="98.9142859393239,18.5823529066563" />
+                  <mssgle:CubicBezierSegment
+                    Point1="98.9142859393239,18.5823529066563"
+                    Point2="102.914285939324,18.5823529066563"
+                    Point3="102.914285939324,22.5823529066563" />
+                  <mssgle:LineSegment
+                    End="102.914285939324,29.6647058133126" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Verify Data"
+          TopLeft="415.178572312378,397.647058474976" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="417.142857796684,362.776470306712">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="120.435714515694,34.8705881682647"
+              Start="0,0"
+              End="120.435714515694,27.3705881682647">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.4352940841324" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.4352940841324"
+                    Point2="0,17.4352940841324"
+                    Point3="4,17.4352940841324" />
+                  <mssgle:LineSegment
+                    End="116.435714515694,17.4352940841324" />
+                  <mssgle:CubicBezierSegment
+                    Point1="116.435714515694,17.4352940841324"
+                    Point2="120.435714515694,17.4352940841324"
+                    Point3="120.435714515694,21.4352940841324" />
+                  <mssgle:LineSegment
+                    End="120.435714515694,27.3705881682647" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
